@@ -61,6 +61,9 @@
   footer{text-align:center;font-size:13px;color:#8ba0af;padding:0 20px 44px}
   footer a{color:#6b8596}
   @media(max-width:600px){.nav{height:auto;padding:14px 0;gap:12px}.hero{padding:56px 0 40px}}
+  #visit{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 8px 28px rgba(11,43,64,.10);color:var(--sub);font-size:12px;line-height:1;letter-spacing:.02em;white-space:nowrap}
+  #visit .dot{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(21,128,61,.12);flex:none}
+  #visit b{color:var(--acc);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -87,6 +90,7 @@
     <div class="cta">
       <a class="btn" href="https://hanyuguang-max.github.io/">进入 3D 总图 →</a>
       <a class="alt" href="https://laizhouwan-3d-map.app.workbuddy.host/?sharecode=ZXCXFSU5G3">国内打开较慢？点这里加速</a>
+      <div id="visit" title="本站累计来访"><span class="dot"></span><span>来访</span><b id="visit_num">—</b></div>
     </div>
 
     <div class="hint">
@@ -98,5 +102,19 @@
 <footer>
   <p><a class="name-link" href="https://hanyuguang-max.github.io/">莱州湾一号点</a> · 3D 总图漫游 &nbsp;|&nbsp; <a href="https://hanyuguang-max.github.io/">返回 3D 总图</a></p>
 </footer>
+<script>
+(function(){
+  var el=document.getElementById('visit_num');if(!el)return;
+  var key='lz1d_article_visit',done=false;
+  function local(){try{var n=+(localStorage.getItem(key)||0)+1;localStorage.setItem(key,n);return n;}catch(e){return '—';}}
+  function set(n){if(!done&&n!=null&&n!==''){done=true;el.textContent=n;}}
+  var t=setTimeout(function(){set(local());},4500);
+  window.BusuanziCallback_visit=function(d){clearTimeout(t);set(d.site_pv||d.site_uv||d.page_pv||local());};
+  var s=document.createElement('script');
+  s.src='https://busuanzi.ibruce.info/busuanzi?jsonpCallback=BusuanziCallback_visit';
+  s.onerror=function(){clearTimeout(t);set(local());};
+  document.head.appendChild(s);
+})();
+</script>
 </body>
 </html>
